@@ -33,7 +33,8 @@ modules:
         - asusctl
         - asusctl-rog-gui
         - power-profiles-daemon
-        
+        - fastfetch
+        - lutris
     remove:
       packages:
         - firefox
