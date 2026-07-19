@@ -4,8 +4,6 @@
 name: atomic-os-cachy
 description: Experimental Silverblue image with CachyOS kernel.
 
-# Use non-Nvidia base first for testing.
-# Do not use this as your main Nvidia gaming image yet.
 base-image: ghcr.io/ublue-os/silverblue-main
 image-version: 44
 
@@ -18,18 +16,24 @@ modules:
   - type: dnf
     repos:
       copr:
-        - atim/starship
         - bieszczaders/kernel-cachyos
+        
+      files:
+        - terra.repo
+
+        
     install:
       allow-erasing: true
       install-weak-deps: false
       packages:
-        - micro
-        - starship
-
-        # CachyOS kernel
         - kernel-cachyos
         - kernel-cachyos-devel-matched
+        - discord
+        - steam
+        - asusctl
+        - asusctl-rog-gui
+        - power-profiles-daemon
+        
     remove:
       packages:
         - firefox
@@ -49,8 +53,6 @@ modules:
         install:
           - org.mozilla.firefox
           - org.gnome.Loupe
-          - com.valvesoftware.Steam
-          - com.discordapp.Discord
 
       - scope: user
 
